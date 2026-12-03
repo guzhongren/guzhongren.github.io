@@ -135,66 +135,66 @@
 &lt;h2 id=&quot;评估模型&quot;&gt;评估模型&lt;/h2&gt;
 &lt;p&gt;基于简化的软件交付生命周期与 AI 在各个阶段的使用程度，可以建立一个 AI 参与程度的示意模型。这个模型只描述 AI 在各阶段的参与和自治程度，不代表生产环境必须采用相同的自治策略。
 &lt;img src=&quot;https://cdn.jsdelivr.net/gh/guzhongren/picx-images-hosting@master/AI/Hunman-in-Loop/1788433083.41yszwjltp.webp&quot; alt=&quot;1788433083&quot;&gt;&lt;/p&gt;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;阶段&lt;/th&gt;&lt;th&gt;&lt;code&gt;Level 1（人工执行）&lt;/code&gt;&lt;/th&gt;&lt;th&gt;&lt;code&gt;Level 2（AI 辅助）&lt;/code&gt;&lt;/th&gt;&lt;th&gt;&lt;code&gt;Level 3（AI 协作）&lt;/code&gt;&lt;/th&gt;&lt;th&gt;&lt;code&gt;Level 4（AI 主导，人类审批）&lt;/code&gt;&lt;/th&gt;&lt;th&gt;&lt;code&gt;Level 5（受控自治）&lt;/code&gt;&lt;/th&gt;&lt;th&gt;&lt;code&gt;Level 6（完全自治） &lt;/code&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;需求与设计&lt;/td&gt;&lt;td&gt;人工访谈、分析并编写需求。&lt;/td&gt;&lt;td&gt;AI 整理会议、搜索资料并格式化需求。&lt;/td&gt;&lt;td&gt;AI 起草用户故事、流程图和验收标准，人进行确认。&lt;/td&gt;&lt;td&gt;AI 根据批准的业务上下文生成依赖、任务和策略，人进行签发。&lt;/td&gt;&lt;td&gt;AI 根据遥测和用户反馈发现需求并提出方案，人决定是否立项。&lt;/td&gt;&lt;td&gt;AI 自主发现问题、确定需求、制定方案并推动需求进入交付流程。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;编码实现&lt;/td&gt;&lt;td&gt;人工编写、测试并审查代码。&lt;/td&gt;&lt;td&gt;AI 提供代码补全、样板代码和局部测试。&lt;/td&gt;&lt;td&gt;AI 完成多文件修改、重构和 Pull Request 草稿，人进行审查。&lt;/td&gt;&lt;td&gt;AI 根据任务完成代码、测试、文档和策略检查，人批准合并。&lt;/td&gt;&lt;td&gt;AI 主动发现低风险技术债并发起修复，人保留合并和例外处理权。&lt;/td&gt;&lt;td&gt;AI 自主识别问题、修改代码、完成测试、合并变更并发布。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;测试&lt;/td&gt;&lt;td&gt;人工设计和执行单元、集成及 E2E 测试。&lt;/td&gt;&lt;td&gt;AI 根据提示生成局部测试和测试数据。&lt;/td&gt;&lt;td&gt;AI 根据设计和验收标准生成并执行完整测试套件。&lt;/td&gt;&lt;td&gt;AI 连接测试环境、浏览器、接口和日志系统，自动验证技术结果，人确认关键业务结果。&lt;/td&gt;&lt;td&gt;AI 持续生成异常场景、执行混沌测试并处理低风险问题，人接管高影响问题。&lt;/td&gt;&lt;td&gt;AI 自主生成测试、构造异常场景、判断结果并修复问题。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;部署&lt;/td&gt;&lt;td&gt;人工维护配置并执行部署。&lt;/td&gt;&lt;td&gt;AI 生成脚本、配置和故障排查建议。&lt;/td&gt;&lt;td&gt;AI 分析变更影响并建议部署策略，人执行或批准部署。&lt;/td&gt;&lt;td&gt;AI 在策略约束下自动完成测试环境和灰度部署，生产部署需要人工审批。&lt;/td&gt;&lt;td&gt;AI 在明确边界内执行渐进式发布、健康检查和自动回滚，人保留紧急接管权。&lt;/td&gt;&lt;td&gt;AI 自主选择部署策略、调整基础设施、扩缩容并执行回滚。&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;监控与维护&lt;/td&gt;&lt;td&gt;人工维护静态阈值和监控面板。&lt;/td&gt;&lt;td&gt;AI 将自然语言转换为查询，并生成告警摘要。&lt;/td&gt;&lt;td&gt;AI 关联告警、日志、指标和变更记录，起草 RCA。&lt;/td&gt;&lt;td&gt;AI 定位可能的故障提交，并执行经过授权的低风险修复，人批准高风险操作。&lt;/td&gt;&lt;td&gt;AI 在阈值、权限和回滚边界内进行预测性扩容和自动修复，人负责异常接管。&lt;/td&gt;&lt;td&gt;AI 自主发现异常、定位根因、修复系统并验证修复结果。&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;阶段&lt;/th&gt;
+&lt;th&gt;&lt;code&gt;Level 1（人工执行）&lt;/code&gt;&lt;/th&gt;
+&lt;th&gt;&lt;code&gt;Level 2（AI 辅助）&lt;/code&gt;&lt;/th&gt;
+&lt;th&gt;&lt;code&gt;Level 3（AI 协作）&lt;/code&gt;&lt;/th&gt;
+&lt;th&gt;&lt;code&gt;Level 4（AI 主导，人类审批）&lt;/code&gt;&lt;/th&gt;
+&lt;th&gt;&lt;code&gt;Level 5（受控自治）&lt;/code&gt;&lt;/th&gt;
+&lt;th&gt;&lt;code&gt;Level 6（完全自治） &lt;/code&gt;&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td&gt;需求与设计&lt;/td&gt;
+&lt;td&gt;人工访谈、分析并编写需求。&lt;/td&gt;
+&lt;td&gt;AI 整理会议、搜索资料并格式化需求。&lt;/td&gt;
+&lt;td&gt;AI 起草用户故事、流程图和验收标准，人进行确认。&lt;/td&gt;
+&lt;td&gt;AI 根据批准的业务上下文生成依赖、任务和策略，人进行签发。&lt;/td&gt;
+&lt;td&gt;AI 根据遥测和用户反馈发现需求并提出方案，人决定是否立项。&lt;/td&gt;
+&lt;td&gt;AI 自主发现问题、确定需求、制定方案并推动需求进入交付流程。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;编码实现&lt;/td&gt;
+&lt;td&gt;人工编写、测试并审查代码。&lt;/td&gt;
+&lt;td&gt;AI 提供代码补全、样板代码和局部测试。&lt;/td&gt;
+&lt;td&gt;AI 完成多文件修改、重构和 Pull Request 草稿，人进行审查。&lt;/td&gt;
+&lt;td&gt;AI 根据任务完成代码、测试、文档和策略检查，人批准合并。&lt;/td&gt;
+&lt;td&gt;AI 主动发现低风险技术债并发起修复，人保留合并和例外处理权。&lt;/td&gt;
+&lt;td&gt;AI 自主识别问题、修改代码、完成测试、合并变更并发布。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;测试&lt;/td&gt;
+&lt;td&gt;人工设计和执行单元、集成及 E2E 测试。&lt;/td&gt;
+&lt;td&gt;AI 根据提示生成局部测试和测试数据。&lt;/td&gt;
+&lt;td&gt;AI 根据设计和验收标准生成并执行完整测试套件。&lt;/td&gt;
+&lt;td&gt;AI 连接测试环境、浏览器、接口和日志系统，自动验证技术结果，人确认关键业务结果。&lt;/td&gt;
+&lt;td&gt;AI 持续生成异常场景、执行混沌测试并处理低风险问题，人接管高影响问题。&lt;/td&gt;
+&lt;td&gt;AI 自主生成测试、构造异常场景、判断结果并修复问题。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;部署&lt;/td&gt;
+&lt;td&gt;人工维护配置并执行部署。&lt;/td&gt;
+&lt;td&gt;AI 生成脚本、配置和故障排查建议。&lt;/td&gt;
+&lt;td&gt;AI 分析变更影响并建议部署策略，人执行或批准部署。&lt;/td&gt;
+&lt;td&gt;AI 在策略约束下自动完成测试环境和灰度部署，生产部署需要人工审批。&lt;/td&gt;
+&lt;td&gt;AI 在明确边界内执行渐进式发布、健康检查和自动回滚，人保留紧急接管权。&lt;/td&gt;
+&lt;td&gt;AI 自主选择部署策略、调整基础设施、扩缩容并执行回滚。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;监控与维护&lt;/td&gt;
+&lt;td&gt;人工维护静态阈值和监控面板。&lt;/td&gt;
+&lt;td&gt;AI 将自然语言转换为查询，并生成告警摘要。&lt;/td&gt;
+&lt;td&gt;AI 关联告警、日志、指标和变更记录，起草 RCA。&lt;/td&gt;
+&lt;td&gt;AI 定位可能的故障提交，并执行经过授权的低风险修复，人批准高风险操作。&lt;/td&gt;
+&lt;td&gt;AI 在阈值、权限和回滚边界内进行预测性扩容和自动修复，人负责异常接管。&lt;/td&gt;
+&lt;td&gt;AI 自主发现异常、定位根因、修复系统并验证修复结果。&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
 &lt;p&gt;使用这个模型时，需要注意三点：&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;各阶段分别评估&lt;/strong&gt;：同一个团队可以在编码阶段达到较高等级，但在生产部署和支付故障处理阶段仍然保持较低等级。&lt;/li&gt;
