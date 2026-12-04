@@ -1,4 +1,26 @@
-<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>谷中仁的博客</title><description>全栈开发者的技术写作与知识沉淀</description><link>https://guzhongren.github.io/</link><language>zh-CN</language><follow_challenge><feedId>1234234001292394496</feedId><userId>74619979585483776</userId></follow_challenge><item><title>Cold</title><link>https://guzhongren.github.io/posts/2026/11/cold/</link><guid isPermaLink="true">https://guzhongren.github.io/posts/2026/11/cold/</guid><description>妈妈, 我好冷</description><pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;西安刚入冬，但暖气还没来，身体暴露在被子外面还是有点冷的。&lt;/p&gt;
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>谷中仁的博客</title><description>全栈开发者的技术写作与知识沉淀</description><link>https://guzhongren.github.io/</link><language>zh-CN</language><follow_challenge><feedId>1234234001292394496</feedId><userId>74619979585483776</userId></follow_challenge><item><title>CLI-构建你与AI之间的桥梁</title><link>https://guzhongren.github.io/posts/2026/12/cli-%E6%9E%84%E5%BB%BA%E4%BD%A0%E4%B8%8Eai%E4%B9%8B%E9%97%B4%E7%9A%84%E6%A1%A5%E6%A2%81/</link><guid isPermaLink="true">https://guzhongren.github.io/posts/2026/12/cli-%E6%9E%84%E5%BB%BA%E4%BD%A0%E4%B8%8Eai%E4%B9%8B%E9%97%B4%E7%9A%84%E6%A1%A5%E6%A2%81/</guid><description>在 AI 时代，如何让 AI 更快/更好的与你链接</description><pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate><content:encoded>&lt;h2 id=&quot;你与aiagent-交互的方式&quot;&gt;你与AI/Agent 交互的方式&lt;/h2&gt;
+&lt;p&gt;当你通过个中工具，如 Claude, Codex, Opencode 之类的 Agent 在你的电脑上执行各种任务的时候，最快的方式，可能是 MCP，REST API，或者 CLI, 他们帮你处理其返回。&lt;/p&gt;
+&lt;p&gt;但其适用场景也各不相同, &lt;a href=&quot;https://www.ai-insight.org/reports/agent-mcp-api-cli-2026&quot;&gt;AI Insight&lt;sup class=&quot;ref-mark&quot;&gt;[1]&lt;/sup&gt;&lt;/a&gt; 总结的不错：&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;编辑洞察：2026 年的 AI Agent 不再是简单的对话机器人——它们需要读数据库、调 API、执行 shell 命令、操作文件系统。MCP、REST API、CLI 是当前三种主流的工具接入方式，但没有银弹。实际生产中，最强的 Agent 系统往往三者并用：MCP 做标准化工具层，API 做高性能直连，CLI 做快速粘合。 — AI Insight&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;多应用企业遇到的问题&quot;&gt;多应用企业遇到的问题&lt;/h2&gt;
+&lt;p&gt;企业中的真是场景却与众不同；比如一个修复一个线上事故，需要：&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;先从日志平台获取对应的日志，获取对应的关键数据,如 id, traceId 等&lt;/li&gt;
+&lt;li&gt;切换到数据库查询对应的事件/流程是否已经完成&lt;/li&gt;
+&lt;li&gt;如果没有完成，则组织信息，调用第三方平台如 AWS, Google Cloud 等，进行消息重播&lt;/li&gt;
+&lt;li&gt;在日志中，确认业务完成。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;这些流程对于人来说，只是一些系统权限切换，但对于 Agent 来说，它需要可以操作这些系统的 API 调用，无论是MCP, REST API 还是 CLI。 那么 “跨应用多次授权” 和 “跨应用多次调用” 就不可避免；&lt;/p&gt;
+&lt;h3 id=&quot;时长---跨应用多次授权&quot;&gt;时长 - 跨应用多次授权&lt;/h3&gt;
+&lt;p&gt;获取日志，需要登陆日志平台; 查询数据库，需要有合适的权限构建堡垒机(Bastion)并做查询… 如果企业有类似 &lt;a href=&quot;http://okta.com/&quot;&gt;Okta&lt;sup class=&quot;ref-mark&quot;&gt;[2]&lt;/sup&gt;&lt;/a&gt;, &lt;a href=&quot;https://goauthentik.io/&quot;&gt;Authentik&lt;sup class=&quot;ref-mark&quot;&gt;[3]&lt;/sup&gt;&lt;/a&gt; 这样的统一登陆平台只需要一次认证多次调用即可，只是时间长短问题。但对于 Agent 来说，速度还是慢了点。&lt;/p&gt;
+&lt;h3 id=&quot;时长---跨应用多次调用&quot;&gt;时长 - 跨应用多次调用&lt;/h3&gt;
+&lt;p&gt;不同系统调用需要用到的权限也不一样，与上面的情况一样，人类操作授权的速度要慢于工具直接调用。&lt;/p&gt;
+&lt;p&gt;时长，或者说各个工具调用花费越多的时间，那么你的 Agent 的效率就越低了。 我们需要解决由于人类介入而造成的效率降低。&lt;/p&gt;
+&lt;h2 id=&quot;构建你的-cli&quot;&gt;构建你的 CLI&lt;/h2&gt;
+&lt;p&gt;现在，企业中使用 Agent 的人不一定都是软件工程师，也有一些非软件类的工程师，如产品经理，CEO 等，他们对于调用 MCP 最多就是通过一些简单的命令或者插件市场，搜索安装某些插件或者skills；对于REST API，对于他们来说，可能都不知道时什么；而 CLI 是他们与组织最好的桥梁。&lt;/p&gt;
+&lt;p&gt;对于非软件工程师，他们只需要执行一行命令或者下载一个可执行软件即可。然后在使用的时候，Agent 会自动调用并传入合适的参数。正如 AI Insight 所言，CLI 很适合做快速粘合。&lt;/p&gt;&lt;section class=&quot;post-references&quot;&gt;&lt;p class=&quot;post-references-title&quot;&gt;参考&lt;/p&gt;&lt;ul class=&quot;post-references-list&quot;&gt;&lt;li&gt;AI Insight: &lt;a href=&quot;https://www.ai-insight.org/reports/agent-mcp-api-cli-2026&quot;&gt;https://www.ai-insight.org/reports/agent-mcp-api-cli-2026&lt;/a&gt;&lt;/li&gt;&lt;li&gt;Okta: &lt;a href=&quot;http://okta.com/&quot;&gt;http://okta.com/&lt;/a&gt;&lt;/li&gt;&lt;li&gt;Authentik: &lt;a href=&quot;https://goauthentik.io/&quot;&gt;https://goauthentik.io/&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/section&gt;</content:encoded></item><item><title>Cold</title><link>https://guzhongren.github.io/posts/2026/11/cold/</link><guid isPermaLink="true">https://guzhongren.github.io/posts/2026/11/cold/</guid><description>妈妈, 我好冷</description><pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate><content:encoded>&lt;p&gt;西安刚入冬，但暖气还没来，身体暴露在被子外面还是有点冷的。&lt;/p&gt;
 &lt;p&gt;深夜，西西熟睡中突然含含糊糊的说了一句：“妈妈，我好冷！”&lt;/p&gt;
 &lt;p&gt;我和她妈妈都没有听懂，妈妈赶紧问：“宝贝，你说什么？”&lt;/p&gt;
 &lt;p&gt;西西用哭哑的声音说：“Cold”&lt;/p&gt;
@@ -382,13 +404,4 @@
 &lt;p&gt;我站在她的后面说：“这么棒，都认识这么多字啦！” 不得不说，新脑子就是好使。&lt;/p&gt;
 &lt;hr&gt;
 &lt;p&gt;&lt;img src=&quot;https://cdn.jsdelivr.net/gh/guzhongren/picx-images-hosting@master/life/xixi/font.70atzef0ee.webp&quot; alt=&quot;font&quot;&gt;
-昨天晚上，我们准备睡觉了，西西突然要找飞机的飞字，我们在客厅找了一会找到了， 然后妈妈就开始带着西西认字，并拍视频，妈妈让西西一个字一个字的拿起来，然后让西西对着手机摄像头叫出字的发音，刚开始，西西完全按照剧情在演，而且字发音都正确，说了一半后，整个场面就开始失控了; 原本认识的字现在故意说个错的发音，还故意做出鬼脸…&lt;/p&gt;</content:encoded></item><item><title>“我不喜欢我的爸爸了”</title><link>https://guzhongren.github.io/posts/2026/01/%E6%88%91%E4%B8%8D%E5%96%9C%E6%AC%A2%E6%88%91%E7%9A%84%E7%88%B8%E7%88%B8%E4%BA%86/</link><guid isPermaLink="true">https://guzhongren.github.io/posts/2026/01/%E6%88%91%E4%B8%8D%E5%96%9C%E6%AC%A2%E6%88%91%E7%9A%84%E7%88%B8%E7%88%B8%E4%BA%86/</guid><pubDate>Tue, 06 Jan 2026 00:22:33 GMT</pubDate><content:encoded>&lt;p&gt;年底了还有好多假没有休完，媳妇也要去天津出差，于是我们决定去新疆玩七天，然后瞅中时机果断买了最便宜的机票，到点就飞了。&lt;/p&gt;
-&lt;p&gt;西西也完成了人生的第一次坐飞机；坐飞机前是兴奋的，坐飞机的时候是睡觉的，也没有那么兴奋了，连个天上，云朵都懒得看。&lt;/p&gt;
-&lt;p&gt;由于轻装简行，我就没有带剃须刀 🪒，所以七天下来我的胡子长得长长的，蹭西西地时候，西西就会说：“不要亲我！”哈哈，被嫌弃了。&lt;/p&gt;
-&lt;p&gt;三十一号，全家人都回家。一周没见妈妈，西西在高铁站就跟妈妈腻歪起来了，完全没我什么事了。&lt;/p&gt;
-&lt;p&gt;回到家，我们一起玩游戏，西西突然说：“我不喜欢我的爸爸了。”&lt;/p&gt;
-&lt;p&gt;我和媳妇相互看着对方表示很惊讶。&lt;/p&gt;
-&lt;p&gt;然后西西又说：“我喜欢我的妈妈。”&lt;/p&gt;
-&lt;p&gt;妈妈说：“为什么？”&lt;/p&gt;
-&lt;p&gt;西西说：“因为爸爸没刮胡子。”&lt;/p&gt;
-&lt;p&gt;我只能无语的笑笑。妈妈也只能跟着西西嫌弃，然后笑一笑。&lt;/p&gt;</content:encoded></item></channel></rss>
+昨天晚上，我们准备睡觉了，西西突然要找飞机的飞字，我们在客厅找了一会找到了， 然后妈妈就开始带着西西认字，并拍视频，妈妈让西西一个字一个字的拿起来，然后让西西对着手机摄像头叫出字的发音，刚开始，西西完全按照剧情在演，而且字发音都正确，说了一半后，整个场面就开始失控了; 原本认识的字现在故意说个错的发音，还故意做出鬼脸…&lt;/p&gt;</content:encoded></item></channel></rss>
